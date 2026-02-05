@@ -1,0 +1,15 @@
+replicaCount: 1
+service:
+  type: ClusterIP
+  port: 5432
+postgres:
+  image:
+    repository: postgres
+    tag: "18"
+    pullPolicy: IfNotPresent
+  password: "password"
+  user: "postgres"
+  name: "postgres"
+  persistence:
+    size: 1Gi
+    storageClass: manual
